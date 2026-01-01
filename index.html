@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naveera | Terminal Modal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-black d-flex align-items-center justify-content-center" style="height: 100vh;">
+
+    <button type="button" class="btn-terminal" data-bs-toggle="modal" data-bs-target="#terminalModal">
+        INITIALIZE DATA STREAM
+    </button>
+
+    <div class="modal fade" id="terminalModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content terminal-window">
+                <div class="terminal-header d-flex justify-content-between align-items-center px-3 py-2">
+                    <div class="terminal-dots">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="terminal-title">DATA STREAM: PROJECT_CHRONOS</div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <div class="modal-body terminal-body">
+                    <div class="scanner-line"></div>
+                    
+                    <div id="terminal-content">
+                        <p class="text-info">INIT > Loading project manifest... <span class="text-success">COMPLETE</span></p>
+                        <p>DATA > Project: Project Chronos</p>
+                        <p>STATUS > <span class="status-blink">Operational</span></p>
+                        <p>TECH > Agentic AI, Python, LLMS</p>
+                        <div class="typing-container">
+                            <span class="prompt">PROMPT: </span><span id="typed-text"></span><span class="cursor">_</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-outline-danger btn-sm" data-bs-dismiss="modal">ABORT</button>
+                    <button type="button" class="btn-execute">EXECUTE PROTOCOL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

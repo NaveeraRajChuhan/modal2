@@ -1,0 +1,105 @@
+:root {
+    --terminal-green: #00ffaa;
+    --terminal-blue: #00d9ff;
+    --bg-black: #0a0a0a;
+}
+
+body {
+    background-color: var(--bg-black);
+    font-family: 'Fira Code', monospace;
+}
+
+/* Button Styling */
+.btn-terminal {
+    background: transparent;
+    border: 1px solid var(--terminal-blue);
+    color: var(--terminal-blue);
+    padding: 12px 24px;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    transition: 0.3s;
+    box-shadow: inset 0 0 10px rgba(0, 217, 255, 0.2);
+}
+
+.btn-terminal:hover {
+    background: var(--terminal-blue);
+    color: #000;
+    box-shadow: 0 0 20px var(--terminal-blue);
+}
+
+/* Modal Window */
+.terminal-window {
+    background: rgba(10, 10, 10, 0.95);
+    border: 1px solid var(--terminal-blue);
+    border-radius: 8px;
+    box-shadow: 0 0 30px rgba(0, 217, 255, 0.15);
+    overflow: hidden;
+}
+
+.terminal-header {
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+    font-size: 0.7rem;
+    color: var(--terminal-blue);
+    letter-spacing: 1px;
+}
+
+.terminal-dots span {
+    display: inline-block;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+.terminal-dots span:nth-child(1) { background: #ff5f56; }
+.terminal-dots span:nth-child(2) { background: #ffbd2e; }
+.terminal-dots span:nth-child(3) { background: #27c93f; }
+
+.terminal-body {
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+    min-height: 300px;
+    padding: 30px;
+    position: relative;
+    color: var(--terminal-green);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Scanner Line Animation */
+.scanner-line {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: rgba(0, 217, 255, 0.5);
+    box-shadow: 0 0 15px var(--terminal-blue);
+    animation: scan 4s linear infinite;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes scan {
+    0% { top: 0; }
+    100% { top: 100%; }
+}
+
+.status-blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+    color: var(--terminal-blue);
+}
+
+.btn-execute {
+    background: var(--terminal-blue);
+    border: none;
+    color: black;
+    font-weight: bold;
+    padding: 5px 15px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+}
